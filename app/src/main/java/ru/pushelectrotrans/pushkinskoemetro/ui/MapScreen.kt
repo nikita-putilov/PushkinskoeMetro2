@@ -368,7 +368,6 @@ fun MapScreen(
                         onClick = { showFutureLines = true },
                         modifier = Modifier.align(Alignment.BottomCenter)
                     ) {
-                        Icon(Icons.Default.Share, null)
                         Text(stringResource(R.string.map_future_lines))
                     }
                 }

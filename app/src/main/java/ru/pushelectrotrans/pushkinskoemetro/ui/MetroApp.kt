@@ -41,7 +41,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.view.WindowCompat
 import kotlinx.coroutines.delay
 import ru.pushelectrotrans.pushkinskoemetro.BuildConfig
@@ -61,6 +60,8 @@ fun MetroApp() {
 
     var english by remember { mutableStateOf(prefs.english) }
     var themeMode by remember { mutableStateOf(prefs.themeMode) }
+
+    LocaleHelper.apply(context, english)
 
     var tab by remember { mutableIntStateOf(0) }
     var futureTab by remember { mutableStateOf(false) }
@@ -153,13 +154,8 @@ fun MetroApp() {
         if (tab != 0) tab = 0
     }
 
-    val localizedContext = remember(english) {
-        LocaleHelper.localized(context, english)
-    }
-
-    CompositionLocalProvider(LocalContext provides localizedContext) {
-        MaterialTheme(colorScheme = metroColorScheme(darkTheme)) {
-            Box(Modifier.fillMaxSize()) {
+    MaterialTheme(colorScheme = metroColorScheme(darkTheme)) {
+        Box(Modifier.fillMaxSize()) {
             Scaffold(
                 containerColor = MaterialTheme.colorScheme.background,
                 topBar = {
@@ -308,7 +304,11 @@ fun MetroApp() {
                             3 -> SettingsScreen(
                                 english = english,
                                 themeMode = themeMode,
-                                onLanguage = { english = it },
+                                onLanguage = { value ->
+                                    LocaleHelper.apply(context, value)
+                                    prefs.english = value
+                                    english = value
+                                },
                                 onTheme = { themeMode = it }
                             )
                         }
@@ -362,7 +362,6 @@ fun MetroApp() {
                     darkTheme = darkTheme,
                     onSkip = { showSplash = false }
                 )
-            }
             }
         }
     }
