@@ -44,14 +44,12 @@ fun SplashScreen(
     val background = if (darkTheme) NightBackground else Navy
     val progress = remember { Animatable(0f) }
 
-    var status by remember {
-        mutableStateOf(stringResource(R.string.splash_starting))
-    }
-
     val starting = stringResource(R.string.splash_starting)
     val maps = stringResource(R.string.splash_maps)
     val stations = stringResource(R.string.splash_stations)
     val ready = stringResource(R.string.splash_ready)
+
+    var status by remember { mutableStateOf(starting) }
 
     LaunchedEffect(Unit) {
         progress.animateTo(0.35f, tween(450, easing = FastOutSlowInEasing))
