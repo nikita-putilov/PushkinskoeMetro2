@@ -481,7 +481,12 @@ fun MapScreen(
                                 Column {
                                     Text(
                                         if (english) line.nameEn else line.nameRu,
-                                        fontWeight = FontWeight.SemiBold
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        if (english) line.descriptionEn else line.descriptionRu,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
                                     )
                                     Text(
                                         if (english) line.stationsEn else line.stationsRu,

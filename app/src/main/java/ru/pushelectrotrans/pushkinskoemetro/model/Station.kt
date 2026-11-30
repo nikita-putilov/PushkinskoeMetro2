@@ -67,57 +67,73 @@ object MetroData {
 
     val futureLines = listOf(
         FutureLine(
-            nameRu = "Линия 1 · Пушкинско-Красноармейская",
-            nameEn = "Line 1 · Pushkino–Krasnoarmeyskaya",
+            nameRu = "Линия 1",
+            nameEn = "Line 1",
+            descriptionRu = "Пушкинско-Красноармейская",
+            descriptionEn = "Pushkino–Krasnoarmeyskaya",
             stationsRu = "Московский проспект — Рынок",
             stationsEn = "Moskovsky Prospekt — Rynek",
             color = Color(0xFFD71920)
         ),
         FutureLine(
-            nameRu = "Линия 1А · Ответвление Пушкинско-Красноармейской линии",
-            nameEn = "Line 1A · Pushkino–Krasnoarmeyskaya branch",
+            nameRu = "Линия 1А",
+            nameEn = "Line 1A",
+            descriptionRu = "Ответвление Пушкинско-Красноармейской линии",
+            descriptionEn = "Pushkino–Krasnoarmeyskaya line branch",
             stationsRu = "Пушкино Парк — Лесные Поляны",
             stationsEn = "Pushkino Park — Lesnye Polyany",
             color = Color(0xFFD71920)
         ),
         FutureLine(
-            nameRu = "Линия 2 · Красноармейско-Ивантеевская",
-            nameEn = "Line 2 · Krasnoarmeysko–Ivanteevskaya",
+            nameRu = "Линия 2",
+            nameEn = "Line 2",
+            descriptionRu = "Красноармейско-Ивантеевская",
+            descriptionEn = "Krasnoarmeysko–Ivanteevskaya",
             stationsRu = "Рынок — Трудовая",
             stationsEn = "Rynek — Trudovaya",
             color = Color(0xFF1976D2)
         ),
         FutureLine(
-            nameRu = "Линия 3 · Московско-Василёвская",
-            nameEn = "Line 3 · Moskovsko–Vasilyovskaya",
+            nameRu = "Линия 3",
+            nameEn = "Line 3",
+            descriptionRu = "Московско-Василёвская",
+            descriptionEn = "Moskovsko–Vasilyovskaya",
             stationsRu = "Московский проспект — Василёво",
             stationsEn = "Moskovsky Prospekt — Vasilevo",
             color = Color(0xFF2E7D32)
         ),
         FutureLine(
-            nameRu = "Линия 4 · Софрино-Невзоровская",
-            nameEn = "Line 4 · Sofrino–Nevzorovskaya",
+            nameRu = "Линия 4",
+            nameEn = "Line 4",
+            descriptionRu = "Софрино-Невзоровская",
+            descriptionEn = "Sofrino–Nevzorovskaya",
             stationsRu = "Трудовая — Железнодорожная",
             stationsEn = "Trudovaya — Zheleznodorozhnaya",
             color = Color(0xFFF9A825)
         ),
         FutureLine(
-            nameRu = "Линия 5 · Кольцевая (Малая)",
-            nameEn = "Line 5 · Small Ring",
+            nameRu = "Линия 5",
+            nameEn = "Line 5",
+            descriptionRu = "Кольцевая · Малая кольцевая",
+            descriptionEn = "Ring line · Small ring",
             stationsRu = "Пушкино Парк — Останкино — Лесная — Пушкино Парк",
             stationsEn = "Pushkino Park — Ostankino — Lesnaya — Pushkino Park",
             color = Color(0xFFEF6C00)
         ),
         FutureLine(
-            nameRu = "Линия 6 · Большая кольцевая",
-            nameEn = "Line 6 · Large Ring",
+            nameRu = "Линия 6",
+            nameEn = "Line 6",
+            descriptionRu = "Большая кольцевая",
+            descriptionEn = "Large ring",
             stationsRu = "Московский проспект — Трудовая — Банный Лес — Железнодорожная — Московский проспект",
             stationsEn = "Moskovsky Prospekt — Trudovaya — Banny Les — Zheleznodorozhnaya — Moskovsky Prospekt",
             color = Color(0xFF7B1FA2)
         ),
         FutureLine(
-            nameRu = "Линия 6А · Ответвление БКЛ",
-            nameEn = "Line 6A · Large Ring branch",
+            nameRu = "Линия 6А",
+            nameEn = "Line 6A",
+            descriptionRu = "Ответвление БКЛ",
+            descriptionEn = "Large ring branch",
             stationsRu = "Московский проспект — Черкизовская",
             stationsEn = "Moskovsky Prospekt — Cherkizovskaya",
             color = Color(0xFF7B1FA2)
