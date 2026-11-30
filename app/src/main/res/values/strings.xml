@@ -56,6 +56,14 @@
     <string name="map_share">Поделиться</string>
     <string name="map_future_lines">Линии будущего</string>
     <string name="map_close">Закрыть</string>
+    <string name="map_no_transfers">Без пересадок</string>
+    <string name="map_departure">Отправление: %1$s</string>
+    <string name="map_arrival">Прибытие: %1$s</string>
+    <string name="map_step_enter">Пройдите на станцию %1$s</string>
+    <string name="map_step_board">Сядьте на поезд</string>
+    <string name="map_step_towards">Следуйте в сторону станции %1$s</string>
+    <string name="map_step_exit">Выйдите со станции %1$s</string>
+    <string name="map_route_details">Детали маршрута</string>
 
     <string name="stations_title">Станции</string>
     <string name="stations_subtitle">Линия № 1 · первый участок</string>

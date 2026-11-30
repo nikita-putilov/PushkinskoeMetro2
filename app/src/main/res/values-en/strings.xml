@@ -56,6 +56,14 @@
     <string name="map_share">Share</string>
     <string name="map_future_lines">Planned lines</string>
     <string name="map_close">Close</string>
+    <string name="map_no_transfers">No transfers</string>
+    <string name="map_departure">Departure: %1$s</string>
+    <string name="map_arrival">Arrival: %1$s</string>
+    <string name="map_step_enter">Go to %1$s station</string>
+    <string name="map_step_board">Board the train</string>
+    <string name="map_step_towards">Travel towards %1$s</string>
+    <string name="map_step_exit">Exit at %1$s station</string>
+    <string name="map_route_details">Route details</string>
 
     <string name="stations_title">Stations</string>
     <string name="stations_subtitle">Line 1 · first section</string>

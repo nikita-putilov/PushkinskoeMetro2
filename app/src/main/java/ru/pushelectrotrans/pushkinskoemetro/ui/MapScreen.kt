@@ -30,8 +30,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -73,6 +75,9 @@ import ru.pushelectrotrans.pushkinskoemetro.data.RouteCalculator
 import ru.pushelectrotrans.pushkinskoemetro.model.MetroData
 import ru.pushelectrotrans.pushkinskoemetro.model.Station
 import ru.pushelectrotrans.pushkinskoemetro.model.stationName
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 @Composable
 fun MapScreen(
@@ -83,6 +88,7 @@ fun MapScreen(
     routeTo: Station?,
     routePath: List<Station>,
     onClearRoute: () -> Unit,
+    onSwapRoute: () -> Unit,
     onStationClick: (Station) -> Unit
 ) {
     val context = LocalContext.current
@@ -292,6 +298,46 @@ fun MapScreen(
                             }
                         }
 
+                        if (!future && routeFrom != null) {
+                            Box(
+                                Modifier
+                                    .offset(
+                                        x = imageWidth * routeFrom.x - 12.dp,
+                                        y = imageHeight * routeFrom.y - 12.dp
+                                    )
+                                    .size(24.dp)
+                                    .background(Color(0xFF2E7D32), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "A",
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+
+                        if (!future && routeTo != null) {
+                            Box(
+                                Modifier
+                                    .offset(
+                                        x = imageWidth * routeTo.x - 12.dp,
+                                        y = imageHeight * routeTo.y - 12.dp
+                                    )
+                                    .size(24.dp)
+                                    .background(Color(0xFFD32F2F), CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "B",
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+
                         if (!future) {
                             MetroData.stations.forEach { station ->
                                 val label = stationName(station, english)
@@ -375,61 +421,118 @@ fun MapScreen(
                 if (routeFrom != null || routeTo != null) {
                     Card(
                         modifier = Modifier
-                            .align(Alignment.TopStart)
+                            .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .padding(8.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                     ) {
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .heightIn(max = 220.dp)
+                                .heightIn(max = 360.dp)
                                 .verticalScroll(rememberScrollState())
                                 .padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(5.dp)
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            if (routeFrom != null) {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 Text(
-                                    stringResource(R.string.map_from, stationName(routeFrom, english)),
-                                    fontWeight = FontWeight.SemiBold
+                                    stringResource(R.string.map_route),
+                                    fontWeight = FontWeight.Bold,
+                                    style = MaterialTheme.typography.titleMedium
                                 )
+                                IconButton(onClick = onClearRoute) {
+                                    Icon(
+                                        Icons.Default.Close,
+                                        contentDescription = stringResource(R.string.map_close)
+                                    )
+                                }
                             }
 
-                            if (routeTo != null) {
-                                Text(
-                                    stringResource(R.string.map_to, stationName(routeTo, english)),
-                                    fontWeight = FontWeight.SemiBold
-                                )
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    if (routeFrom != null) {
+                                        Text(
+                                            stringResource(R.string.map_from, stationName(routeFrom, english)),
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                    if (routeTo != null) {
+                                        Text(
+                                            stringResource(R.string.map_to, stationName(routeTo, english)),
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                }
+
+                                IconButton(onClick = onSwapRoute) {
+                                    Icon(
+                                        Icons.Default.SwapVert,
+                                        contentDescription = stringResource(R.string.home_swap)
+                                    )
+                                }
                             }
 
                             if (routeFrom != null && routeTo != null) {
                                 if (routePath.size >= 2) {
+                                    val minutes = RouteCalculator.minutes(routePath)
+                                    val arrival = remember(minutes) {
+                                        val calendar = Calendar.getInstance()
+                                        calendar.add(Calendar.MINUTE, minutes)
+                                        SimpleDateFormat("HH:mm", Locale.getDefault()).format(calendar.time)
+                                    }
+
                                     HorizontalDivider()
 
                                     Text(
-                                        stringResource(
-                                            R.string.map_travel_time,
-                                            RouteCalculator.minutes(routePath)
-                                        ),
+                                        stringResource(R.string.map_travel_time, minutes),
                                         fontWeight = FontWeight.Bold,
                                         color = Navy
                                     )
 
                                     Text(
-                                        stringResource(R.string.map_route),
+                                        stringResource(R.string.map_arrival, arrival),
+                                        style = MaterialTheme.typography.bodySmall
+                                    )
+
+                                    Text(
+                                        stringResource(R.string.map_no_transfers),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                    )
+
+                                    Text(
+                                        stringResource(R.string.map_route_details),
                                         fontWeight = FontWeight.SemiBold
                                     )
 
+                                    Text(stringResource(R.string.map_step_enter, stationName(routeFrom, english)))
+                                    Text(stringResource(R.string.map_step_board))
+                                    Text(
+                                        stringResource(
+                                            R.string.map_step_towards,
+                                            stationName(routeTo, english)
+                                        )
+                                    )
+                                    Text(
+                                        stringResource(
+                                            R.string.map_step_exit,
+                                            stationName(routeTo, english)
+                                        )
+                                    )
+
                                     routePath.forEachIndexed { index, station ->
-                                        Text("${index + 1}. ${stationName(station, english)}")
-                                        if (index < routePath.lastIndex) {
-                                            Text(
-                                                stringResource(R.string.map_leg),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                                            )
-                                        }
+                                        Text(
+                                            "${index + 1}. ${stationName(station, english)}",
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
                                     }
 
                                     TextButton(onClick = { shareRoute() }) {

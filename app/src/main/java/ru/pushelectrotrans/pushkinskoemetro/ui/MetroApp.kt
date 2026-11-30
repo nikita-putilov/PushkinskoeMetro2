@@ -272,6 +272,11 @@ fun MetroApp() {
                                     routeFrom = null
                                     routeTo = null
                                 },
+                                onSwapRoute = {
+                                    val temporary = routeFrom
+                                    routeFrom = routeTo
+                                    routeTo = temporary
+                                },
                                 onStationClick = { selectedStation = it }
                             )
 
