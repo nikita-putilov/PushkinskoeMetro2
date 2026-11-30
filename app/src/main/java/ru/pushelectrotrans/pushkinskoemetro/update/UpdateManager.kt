@@ -60,7 +60,7 @@ class UpdateManager(private val context: Context) {
 
             val rawTag = json.optString("tag_name").ifBlank { json.optString("name") }
             val version = rawTag.trim().removePrefix("v").ifBlank { "-" }
-            val notes = json.optString("body").ifBlank { "-" }
+            val notes = ReleaseNotes.format(json.optString("body"))
 
             val assets = json.optJSONArray("assets")
             var apkUrl: String? = null

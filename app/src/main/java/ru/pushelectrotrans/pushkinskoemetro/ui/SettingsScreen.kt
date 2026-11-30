@@ -244,7 +244,7 @@ fun SettingsScreen(
                             color = MetroRed
                         )
                         Text(
-                            stringResource(R.string.settings_notes, state.info.notes.take(300)),
+                            stringResource(R.string.settings_notes, state.info.notes.take(500)),
                             style = MaterialTheme.typography.bodySmall
                         )
 
