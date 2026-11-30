@@ -12,6 +12,7 @@ object ReleaseNotes {
         val withoutCompareLines = raw.lines()
             .filterNot { line ->
                 line.contains("Full Changelog", ignoreCase = true) ||
+                    line.contains("What's Changed", ignoreCase = true) ||
                     (line.contains("github.com/", ignoreCase = true) && line.contains("/compare/"))
             }
             .joinToString("\n")
