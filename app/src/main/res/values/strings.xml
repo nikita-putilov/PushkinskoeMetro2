@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Пушкинское метро</string>
+    <string name="organization">ГУП «ПушЭлектроТранс»</string>
+    <string name="version_format">Версия %1$s</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_map">Схема</string>
+    <string name="nav_stations">Станции</string>
+    <string name="nav_settings">Настройки</string>
+
+    <string name="home_eyebrow">ГОРОДСКОЙ ТРАНСПОРТ ПУШКИНСКОГО</string>
+    <string name="home_title">Куда направимся?</string>
+    <string name="home_subtitle">Линия № 1 · %1$d станций в базе</string>
+    <string name="home_open_map">Открыть схему метро</string>
+    <string name="home_quick_access">Быстрый доступ</string>
+    <string name="home_stations">Станции</string>
+    <string name="home_metro_map">Схема метро</string>
+    <string name="home_planner">Построить маршрут</string>
+    <string name="home_from">Откуда</string>
+    <string name="home_to">Куда</string>
+    <string name="home_build_route">Показать на схеме</string>
+    <string name="home_favorites">Избранное</string>
+    <string name="home_no_favorites">Пока нет избранных станций. Нажмите ★ на станции.</string>
+    <string name="home_progress">Паспорт станций</string>
+    <string name="home_progress_format">Посещено %1$d из %2$d</string>
+    <string name="home_line_note">Время поездки между соседними станциями условное.</string>
+    <string name="home_future_card">Перспективная схема</string>
+    <string name="home_future_action">Посмотреть линии будущего</string>
+    <string name="home_update_badge">Доступно обновление %1$s</string>
+
+    <string name="splash_starting">Запуск приложения...</string>
+    <string name="splash_maps">Загрузка схем...</string>
+    <string name="splash_stations">Подготовка станций...</string>
+    <string name="splash_ready">Готово</string>
+    <string name="splash_skip">Пропустить</string>
+
+    <string name="map_title">Схема метро</string>
+    <string name="map_active">Действующие</string>
+    <string name="map_future">Перспективы</string>
+    <string name="map_current_scheme">Схема Пушкинского метрополитена</string>
+    <string name="map_future_scheme">Перспективная схема Пушкинского метрополитена</string>
+    <string name="map_zoom_in">Приблизить</string>
+    <string name="map_zoom_out">Отдалить</string>
+    <string name="map_reset">Сбросить масштаб</string>
+    <string name="map_hint">Нажмите на станцию, чтобы выбрать маршрут</string>
+    <string name="map_from">Откуда: %1$s</string>
+    <string name="map_to">Куда: %1$s</string>
+    <string name="map_travel_time">Время в пути: %1$d мин.</string>
+    <string name="map_route">Маршрут:</string>
+    <string name="map_leg">Поездка: около 1 мин. · Стоянка: около 1 мин.</string>
+    <string name="map_clear">Сбросить маршрут</string>
+    <string name="map_same_station">Выбраны одинаковые станции. Выберите другую конечную станцию.</string>
+    <string name="map_select_second">Выберите вторую станцию, чтобы построить маршрут.</string>
+    <string name="map_share">Поделиться</string>
+    <string name="map_future_lines">Линии будущего</string>
+    <string name="map_close">Закрыть</string>
+
+    <string name="stations_title">Станции</string>
+    <string name="stations_subtitle">Линия № 1 · первый участок</string>
+    <string name="stations_search">Поиск станции</string>
+    <string name="stations_empty">Ничего не найдено</string>
+    <string name="stations_line">Пушкинско-Красноармейская линия</string>
+    <string name="stations_fact">Факт о станции</string>
+    <string name="stations_scheme_title">Информация о станции</string>
+    <string name="stations_scheme_desc">Подробная схема платформ, путей, выходов и переходов.</string>
+    <string name="stations_open_scheme">Открыть схему станции</string>
+    <string name="stations_back">К списку станций</string>
+    <string name="stations_visit">Я здесь был(а)</string>
+    <string name="stations_visited">Посещена ✓</string>
+    <string name="stations_favorite_add">В избранное</string>
+    <string name="stations_favorite_remove">Убрать из избранного</string>
+    <string name="stations_choose_action">Выберите действие:</string>
+    <string name="stations_from_here">Отсюда</string>
+    <string name="stations_to_here">Сюда</string>
+    <string name="stations_station_scheme">Схема станции</string>
+    <string name="stations_back_button">Назад</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык приложения</string>
+    <string name="settings_russian">Русский</string>
+    <string name="settings_english">English</string>
+    <string name="settings_default_language">Язык по умолчанию</string>
+    <string name="settings_appearance">Оформление</string>
+    <string name="settings_system">Системная</string>
+    <string name="settings_system_desc">Повторять тему телефона</string>
+    <string name="settings_light">Светлая</string>
+    <string name="settings_light_desc">Всегда светлое оформление</string>
+    <string name="settings_dark">Тёмная</string>
+    <string name="settings_dark_desc">Всегда тёмное оформление</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_updates">Обновления</string>
+    <string name="settings_current_version">Текущая версия: %1$s</string>
+    <string name="settings_check_updates">Проверить обновления</string>
+    <string name="settings_checking">Проверяем...</string>
+    <string name="settings_up_to_date">У вас последняя версия</string>
+    <string name="settings_update_available">Доступна версия %1$s</string>
+    <string name="settings_download_install">Скачать и установить</string>
+    <string name="settings_downloading">Скачивание: %1$d%%</string>
+    <string name="settings_update_error">Не удалось проверить обновления: %1$s</string>
+    <string name="settings_install_permission">Разрешите установку APK в настройках Android</string>
+    <string name="settings_allow_install">Разрешить установку</string>
+    <string name="settings_update_hint">После скачивания подтвердите установку — старую версию удалять не нужно.</string>
+    <string name="settings_notes">Что нового: %1$s</string>
+    <string name="settings_release_missing">Релизов пока нет</string>
+    <string name="settings_latest_version">Последняя версия: %1$s</string>
+
+    <string name="common_min">мин.</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_ok">ОК</string>
+</resources>

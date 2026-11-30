@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pushkinsky Metro</string>
+    <string name="organization">PushElectroTrans</string>
+    <string name="version_format">Version %1$s</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_stations">Stations</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="home_eyebrow">PUSHKINO URBAN TRANSIT</string>
+    <string name="home_title">Where are you going?</string>
+    <string name="home_subtitle">Line 1 · %1$d stations in database</string>
+    <string name="home_open_map">Open metro map</string>
+    <string name="home_quick_access">Quick access</string>
+    <string name="home_stations">Stations</string>
+    <string name="home_metro_map">Metro map</string>
+    <string name="home_planner">Plan a route</string>
+    <string name="home_from">From</string>
+    <string name="home_to">To</string>
+    <string name="home_build_route">Show on map</string>
+    <string name="home_favorites">Favorites</string>
+    <string name="home_no_favorites">No favorite stations yet. Tap ★ on a station.</string>
+    <string name="home_progress">Station passport</string>
+    <string name="home_progress_format">Visited %1$d of %2$d</string>
+    <string name="home_line_note">Travel time between adjacent stations is illustrative.</string>
+    <string name="home_future_card">Future map</string>
+    <string name="home_future_action">See planned lines</string>
+    <string name="home_update_badge">Update %1$s available</string>
+
+    <string name="splash_starting">Starting application...</string>
+    <string name="splash_maps">Loading maps...</string>
+    <string name="splash_stations">Preparing stations...</string>
+    <string name="splash_ready">Ready</string>
+    <string name="splash_skip">Skip</string>
+
+    <string name="map_title">Metro map</string>
+    <string name="map_active">Active line</string>
+    <string name="map_future">Future</string>
+    <string name="map_current_scheme">Pushkinsky Metro Map</string>
+    <string name="map_future_scheme">Future Pushkinsky Metro Map</string>
+    <string name="map_zoom_in">Zoom in</string>
+    <string name="map_zoom_out">Zoom out</string>
+    <string name="map_reset">Reset zoom</string>
+    <string name="map_hint">Tap a station to build a route</string>
+    <string name="map_from">From: %1$s</string>
+    <string name="map_to">To: %1$s</string>
+    <string name="map_travel_time">Travel time: %1$d min.</string>
+    <string name="map_route">Route:</string>
+    <string name="map_leg">Travel: about 1 min · Stop: about 1 min</string>
+    <string name="map_clear">Clear route</string>
+    <string name="map_same_station">The same station is selected. Choose a different destination.</string>
+    <string name="map_select_second">Select the second station to build a route.</string>
+    <string name="map_share">Share</string>
+    <string name="map_future_lines">Planned lines</string>
+    <string name="map_close">Close</string>
+
+    <string name="stations_title">Stations</string>
+    <string name="stations_subtitle">Line 1 · first section</string>
+    <string name="stations_search">Search station</string>
+    <string name="stations_empty">Nothing found</string>
+    <string name="stations_line">Pushkino–Krasnoarmeysk Line</string>
+    <string name="stations_fact">Did you know</string>
+    <string name="stations_scheme_title">Station information</string>
+    <string name="stations_scheme_desc">Detailed platform, track, exit and interchange layout.</string>
+    <string name="stations_open_scheme">Open station layout</string>
+    <string name="stations_back">Back to stations</string>
+    <string name="stations_visit">I have been here</string>
+    <string name="stations_visited">Visited ✓</string>
+    <string name="stations_favorite_add">Add to favorites</string>
+    <string name="stations_favorite_remove">Remove from favorites</string>
+    <string name="stations_choose_action">Choose an action:</string>
+    <string name="stations_from_here">From here</string>
+    <string name="stations_to_here">To here</string>
+    <string name="stations_station_scheme">Station layout</string>
+    <string name="stations_back_button">Back</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_russian">Русский</string>
+    <string name="settings_english">English</string>
+    <string name="settings_default_language">Default language</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_system">System default</string>
+    <string name="settings_system_desc">Follow phone theme</string>
+    <string name="settings_light">Light</string>
+    <string name="settings_light_desc">Always use light theme</string>
+    <string name="settings_dark">Dark</string>
+    <string name="settings_dark_desc">Always use dark theme</string>
+    <string name="settings_about">About</string>
+    <string name="settings_updates">Updates</string>
+    <string name="settings_current_version">Current version: %1$s</string>
+    <string name="settings_check_updates">Check for updates</string>
+    <string name="settings_checking">Checking...</string>
+    <string name="settings_up_to_date">You are up to date</string>
+    <string name="settings_update_available">Version %1$s is available</string>
+    <string name="settings_download_install">Download and install</string>
+    <string name="settings_downloading">Downloading: %1$d%%</string>
+    <string name="settings_update_error">Could not check for updates: %1$s</string>
+    <string name="settings_install_permission">Allow APK installation in Android settings</string>
+    <string name="settings_allow_install">Allow installation</string>
+    <string name="settings_update_hint">After downloading, confirm the installation — you do not need to uninstall the old version.</string>
+    <string name="settings_notes">What\'s new: %1$s</string>
+    <string name="settings_release_missing">No releases yet</string>
+    <string name="settings_latest_version">Latest version: %1$s</string>
+
+    <string name="common_min">min.</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_ok">OK</string>
+</resources>
