@@ -33,8 +33,8 @@ object MetroData {
             nameEn = "Moskovsky Prospekt",
             transfersRu = "Будущие пересадки: 3, 6, 6А",
             transfersEn = "Future transfers: 3, 6, 6A",
-            factRu = "Станция названа в честь главной улицы Пушкина.",
-            factEn = "The station is named after the main street of Pushkin.",
+            factRu = "Станция названа в честь главной улицы Пушкино.",
+            factEn = "The station is named after the main street of Pushkino.",
             x = 0.341f,
             y = 0.660f,
             schemeResource = R.drawable.scheme_moskovskiy_prospect
@@ -43,8 +43,8 @@ object MetroData {
             id = "serebryanka",
             nameRu = "Серебрянка",
             nameEn = "Serebryanka",
-            factRu = "Район получил название по реке Серебрянка.",
-            factEn = "The district takes its name from the Serebryanka river.",
+            factRu = "Названа в честь реки Серебрянка и микрорайона Серебрянка в Пушкино.",
+            factEn = "Named after the Serebryanka river and the Serebryanka district in Pushkino.",
             x = 0.509f,
             y = 0.494f,
             schemeResource = R.drawable.scheme_serebryanka
@@ -55,8 +55,8 @@ object MetroData {
             nameEn = "Pushkino Park",
             transfersRu = "Будущая пересадка: 5",
             transfersEn = "Future interchange: 5",
-            factRu = "Рядом находятся парк и музей-заповедник Царское Село.",
-            factEn = "The park and the Tsarskoye Selo museum reserve are nearby.",
+            factRu = "Названа в честь ТЦ, расположенного неподалёку.",
+            factEn = "Named after the shopping centre located nearby.",
             x = 0.703f,
             y = 0.334f,
             schemeResource = R.drawable.scheme_pushkino_park
