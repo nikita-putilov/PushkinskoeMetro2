@@ -36,9 +36,11 @@ class RouteCalculatorTest {
     }
 
     @Test
-    fun travelTimeCountsRidesAndStops() {
+    fun travelTimeUsesRealSegmentDurations() {
         assertEquals(0, RouteCalculator.minutes(emptyList()))
-        assertEquals(1, RouteCalculator.minutes(listOf(first, middle)))
-        assertEquals(3, RouteCalculator.minutes(listOf(first, middle, last)))
+        assertEquals(2, RouteCalculator.minutes(listOf(first, middle)))
+        assertEquals(3, RouteCalculator.minutes(listOf(middle, last)))
+        assertEquals(5, RouteCalculator.minutes(listOf(first, middle, last)))
+        assertEquals(5, RouteCalculator.minutes(listOf(last, middle, first)))
     }
 }

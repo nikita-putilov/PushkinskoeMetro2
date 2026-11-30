@@ -20,6 +20,7 @@
     <string name="home_from">Откуда</string>
     <string name="home_to">Куда</string>
     <string name="home_build_route">Показать на схеме</string>
+    <string name="home_swap">Поменять местами</string>
     <string name="home_favorites">Избранное</string>
     <string name="home_no_favorites">Пока нет избранных станций. Нажмите ★ на станции.</string>
     <string name="home_progress">Паспорт станций</string>
@@ -46,7 +47,7 @@
     <string name="map_hint">Нажмите на станцию, чтобы выбрать маршрут</string>
     <string name="map_from">Откуда: %1$s</string>
     <string name="map_to">Куда: %1$s</string>
-    <string name="map_travel_time">Время в пути: %1$d мин.</string>
+    <string name="map_travel_time">Время в пути: ≈ %1$d мин.</string>
     <string name="map_route">Маршрут:</string>
     <string name="map_leg">Поездка: около 1 мин. · Стоянка: около 1 мин.</string>
     <string name="map_clear">Сбросить маршрут</string>
