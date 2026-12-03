@@ -16,10 +16,11 @@
     <string name="home_quick_access">Quick access</string>
     <string name="home_stations">Stations</string>
     <string name="home_metro_map">Metro map</string>
-    <string name="home_planner">Plan a route</string>
+    <string name="home_planner">Route</string>
+    <string name="home_planner_desc">Pick From and To stations right on the map.</string>
     <string name="home_from">From</string>
     <string name="home_to">To</string>
-    <string name="home_build_route">Show on map</string>
+    <string name="home_build_route">Build a route</string>
     <string name="home_swap">Swap stations</string>
     <string name="home_favorites">Favorites</string>
     <string name="home_no_favorites">No favorite stations yet. Tap ★ on a station.</string>
@@ -64,6 +65,18 @@
     <string name="map_step_towards">Travel towards %1$s</string>
     <string name="map_step_exit">Exit at %1$s station</string>
     <string name="map_route_details">Route details</string>
+    <string name="map_hide_details">Hide details</string>
+    <string name="map_point">%1$s · %2$s</string>
+    <string name="map_station_sheet_line">Line 1 · Pushkino–Krasnoarmeysk Line</string>
+    <string name="map_from_here">From here</string>
+    <string name="map_to_here">To here</string>
+    <string name="map_station_info">Station information</string>
+    <string name="map_details_show">Show details</string>
+    <string name="map_ab_title">Route</string>
+    <string name="map_ab_choose">Pick on the map</string>
+    <string name="map_time_short">≈ %1$d min</string>
+    <string name="map_steps">How to ride</string>
+    <string name="map_not_selected">Not selected</string>
 
     <string name="stations_title">Stations</string>
     <string name="stations_subtitle">Line 1 · first section</string>

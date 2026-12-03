@@ -16,10 +16,11 @@
     <string name="home_quick_access">Быстрый доступ</string>
     <string name="home_stations">Станции</string>
     <string name="home_metro_map">Схема метро</string>
-    <string name="home_planner">Построить маршрут</string>
+    <string name="home_planner">Маршрут</string>
+    <string name="home_planner_desc">Выберите станции «Отсюда» и «Сюда» прямо на схеме.</string>
     <string name="home_from">Откуда</string>
     <string name="home_to">Куда</string>
-    <string name="home_build_route">Показать на схеме</string>
+    <string name="home_build_route">Построить маршрут</string>
     <string name="home_swap">Поменять местами</string>
     <string name="home_favorites">Избранное</string>
     <string name="home_no_favorites">Пока нет избранных станций. Нажмите ★ на станции.</string>
@@ -64,6 +65,18 @@
     <string name="map_step_towards">Следуйте в сторону станции %1$s</string>
     <string name="map_step_exit">Выйдите со станции %1$s</string>
     <string name="map_route_details">Детали маршрута</string>
+    <string name="map_hide_details">Свернуть детали</string>
+    <string name="map_point">%1$s · %2$s</string>
+    <string name="map_station_sheet_line">Линия № 1 · Пушкинско-Красноармейская линия</string>
+    <string name="map_from_here">Отсюда</string>
+    <string name="map_to_here">Сюда</string>
+    <string name="map_station_info">Информация о станции</string>
+    <string name="map_details_show">Показать детали</string>
+    <string name="map_ab_title">Маршрут</string>
+    <string name="map_ab_choose">Выберите на карте</string>
+    <string name="map_time_short">≈ %1$d мин</string>
+    <string name="map_steps">Как проехать</string>
+    <string name="map_not_selected">Не выбрано</string>
 
     <string name="stations_title">Станции</string>
     <string name="stations_subtitle">Линия № 1 · первый участок</string>

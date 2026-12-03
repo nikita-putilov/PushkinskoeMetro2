@@ -19,32 +19,20 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Route
-import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Train
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,26 +42,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ru.pushelectrotrans.pushkinskoemetro.R
 import ru.pushelectrotrans.pushkinskoemetro.model.MetroData
-import ru.pushelectrotrans.pushkinskoemetro.model.Station
 import ru.pushelectrotrans.pushkinskoemetro.model.stationName
 
 @Composable
 fun HomeScreen(
     english: Boolean,
-    routeFrom: Station?,
-    routeTo: Station?,
     favorites: Set<String>,
     visited: Set<String>,
     updateVersion: String?,
     onOpenSettings: () -> Unit,
     onOpenMap: () -> Unit,
     onOpenStations: () -> Unit,
-    onOpenFuture: () -> Unit,
-    onBuildRoute: (Station?, Station?) -> Unit
+    onOpenFuture: () -> Unit
 ) {
-    var from by remember(routeFrom) { mutableStateOf(routeFrom) }
-    var to by remember(routeTo) { mutableStateOf(routeTo) }
-
     val favoriteStations = MetroData.stations.filter { it.id in favorites }
     val stationIds = MetroData.stations.map { it.id }
     val visitedCount = visited.count { it in stationIds }
@@ -192,42 +173,15 @@ fun HomeScreen(
                     style = MaterialTheme.typography.titleMedium
                 )
 
-                StationPicker(
-                    label = stringResource(R.string.home_from),
-                    station = from,
-                    english = english,
-                    onSelect = { from = it }
-                )
-
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    IconButton(
-                        onClick = {
-                            val previous = from
-                            from = to
-                            to = previous
-                        }
-                    ) {
-                        Icon(
-                            Icons.Default.SwapHoriz,
-                            contentDescription = stringResource(R.string.home_swap)
-                        )
-                    }
-                }
-
-                StationPicker(
-                    label = stringResource(R.string.home_to),
-                    station = to,
-                    english = english,
-                    onSelect = { to = it }
+                Text(
+                    stringResource(R.string.home_planner_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
                 )
 
                 Button(
-                    onClick = { onBuildRoute(from, to) },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = from != null && to != null && from != to
+                    onClick = onOpenMap,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.Default.Route, null)
                     Spacer(Modifier.width(8.dp))
@@ -372,58 +326,6 @@ private fun QuickTile(
         ) {
             Icon(icon, null, tint = MetroRed, modifier = Modifier.size(28.dp))
             Text(title, fontWeight = FontWeight.SemiBold)
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun StationPicker(
-    label: String,
-    station: Station?,
-    english: Boolean,
-    onSelect: (Station?) -> Unit
-) {
-    var expanded by remember { mutableStateOf(false) }
-
-    ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { expanded = it }
-    ) {
-        OutlinedTextField(
-            value = station?.let { stationName(it, english) } ?: "",
-            onValueChange = {},
-            readOnly = true,
-            singleLine = true,
-            label = { Text(label) },
-            trailingIcon = {
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
-            },
-            modifier = Modifier
-                .menuAnchor()
-                .fillMaxWidth()
-        )
-
-        ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            DropdownMenuItem(
-                text = { Text("—") },
-                onClick = {
-                    onSelect(null)
-                    expanded = false
-                }
-            )
-            MetroData.stations.forEach { item ->
-                DropdownMenuItem(
-                    text = { Text(stationName(item, english)) },
-                    onClick = {
-                        onSelect(item)
-                        expanded = false
-                    }
-                )
-            }
         }
     }
 }

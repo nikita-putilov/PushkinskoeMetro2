@@ -66,7 +66,6 @@ fun MetroApp() {
     var tab by remember { mutableIntStateOf(0) }
     var futureTab by remember { mutableStateOf(false) }
 
-    var selectedStation by remember { mutableStateOf<Station?>(null) }
     var detailsStation by remember { mutableStateOf<Station?>(null) }
     var schemeStation by remember { mutableStateOf<Station?>(null) }
     var showStationScheme by remember { mutableStateOf(false) }
@@ -148,8 +147,7 @@ fun MetroApp() {
     }
 
     BackHandler(
-        enabled = !showSplash && detailsStation == null &&
-            selectedStation == null && !showStationScheme
+        enabled = !showSplash && detailsStation == null && !showStationScheme
     ) {
         if (tab != 0) tab = 0
     }
@@ -188,25 +186,25 @@ fun MetroApp() {
                     ) {
                         NavigationBarItem(
                             selected = tab == 0,
-                            onClick = { tab = 0; selectedStation = null; detailsStation = null },
+                            onClick = { tab = 0; detailsStation = null },
                             icon = { Icon(Icons.Default.Home, null) },
                             label = { Text(stringResource(R.string.nav_home)) }
                         )
                         NavigationBarItem(
                             selected = tab == 1,
-                            onClick = { tab = 1; selectedStation = null; detailsStation = null },
+                            onClick = { tab = 1; detailsStation = null },
                             icon = { Icon(Icons.Default.Map, null) },
                             label = { Text(stringResource(R.string.nav_map)) }
                         )
                         NavigationBarItem(
                             selected = tab == 2,
-                            onClick = { tab = 2; selectedStation = null; detailsStation = null },
+                            onClick = { tab = 2; detailsStation = null },
                             icon = { Icon(Icons.Default.Train, null) },
                             label = { Text(stringResource(R.string.nav_stations)) }
                         )
                         NavigationBarItem(
                             selected = tab == 3,
-                            onClick = { tab = 3; selectedStation = null; detailsStation = null },
+                            onClick = { tab = 3; detailsStation = null },
                             icon = { Icon(Icons.Default.Settings, null) },
                             label = { Text(stringResource(R.string.nav_settings)) }
                         )
@@ -238,8 +236,6 @@ fun MetroApp() {
                         when (currentTab) {
                             0 -> HomeScreen(
                                 english = english,
-                                routeFrom = routeFrom,
-                                routeTo = routeTo,
                                 favorites = favorites,
                                 visited = visited,
                                 updateVersion = availableUpdate,
@@ -251,12 +247,6 @@ fun MetroApp() {
                                 onOpenStations = { tab = 2 },
                                 onOpenFuture = {
                                     futureTab = true
-                                    tab = 1
-                                },
-                                onBuildRoute = { from, to ->
-                                    routeFrom = from
-                                    routeTo = to
-                                    futureTab = false
                                     tab = 1
                                 }
                             )
@@ -277,7 +267,20 @@ fun MetroApp() {
                                     routeFrom = routeTo
                                     routeTo = temporary
                                 },
-                                onStationClick = { selectedStation = it }
+                                onSelectFrom = { station ->
+                                    routeFrom = station
+                                    if (routeTo?.id == station.id) routeTo = null
+                                    futureTab = false
+                                },
+                                onSelectTo = { station ->
+                                    routeTo = station
+                                    if (routeFrom?.id == station.id) routeFrom = null
+                                    futureTab = false
+                                },
+                                onStationInfo = { station ->
+                                    detailsStation = station
+                                    tab = 2
+                                }
                             )
 
                             2 -> {
@@ -319,34 +322,6 @@ fun MetroApp() {
                         }
                     }
                 }
-            }
-
-            val station = selectedStation
-            if (station != null) {
-                StationInfoDialog(
-                    station = station,
-                    english = english,
-                    isFavorite = station.id in favorites,
-                    onDismiss = { selectedStation = null },
-                    onFrom = {
-                        routeFrom = station
-                        selectedStation = null
-                        futureTab = false
-                        tab = 1
-                    },
-                    onTo = {
-                        routeTo = station
-                        selectedStation = null
-                        futureTab = false
-                        tab = 1
-                    },
-                    onScheme = {
-                        schemeStation = station
-                        selectedStation = null
-                        showStationScheme = true
-                    },
-                    onFavoriteToggle = { toggleFavorite(station) }
-                )
             }
 
             val scheme = schemeStation
